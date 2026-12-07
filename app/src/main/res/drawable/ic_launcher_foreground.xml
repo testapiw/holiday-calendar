@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Square calendar sheet, no rounded corners -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- frame -->
+    <path android:fillColor="#212121" android:pathData="M30,32h48v46h-48z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M32,44h44v32h-44z" />
+    <!-- header -->
+    <path android:fillColor="#C62828" android:pathData="M32,34h44v10h-44z" />
+    <!-- day cells -->
+    <path android:fillColor="#9E9E9E"
+        android:pathData="M35,48h7v7h-7zM45,48h7v7h-7zM55,48h7v7h-7zM35,58h7v7h-7zM45,58h7v7h-7zM55,58h7v7h-7zM35,68h7v6h-7zM45,68h7v6h-7z" />
+    <path android:fillColor="#C62828" android:pathData="M65,48h7v7h-7zM65,58h7v7h-7zM55,68h7v6h-7z" />
+</vector>

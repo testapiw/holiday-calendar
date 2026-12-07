@@ -1,0 +1,29 @@
+*{box-sizing:border-box;border-radius:0!important}
+:root{--fg:#1a1a1a;--muted:#5f6368;--line:#d0d0d0;--red:#c62828;--blue:#1565c0;--bg:#fff;--soft:#fafafa}
+@media (prefers-color-scheme:dark){:root{--fg:#ececec;--muted:#a0a0a0;--line:#3a3a3a;--red:#ef5350;--blue:#90caf9;--bg:#121212;--soft:#1c1c1c}}
+html{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--blue)}
+header{display:flex;gap:20px;align-items:center;border-bottom:2px solid var(--fg);padding-bottom:24px}
+.icon{width:72px;height:72px;flex:none;border:2px solid var(--fg);display:grid;grid-template-rows:18px 1fr;background:var(--bg)}
+.icon b{background:var(--red)}
+.icon i{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px}
+.icon i span{background:var(--muted)}.icon i span.r{background:var(--red)}
+h1{margin:0;font-size:30px;line-height:1.2}
+.sub{color:var(--muted);margin:4px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.btn{display:inline-block;padding:12px 20px;border:2px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.disabled{opacity:.45;pointer-events:none}
+h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+ul.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+ul.grid li{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+ul.grid li strong{display:block}
+.shots{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px}
+.shots img,.shots .ph{width:220px;flex:none;border:1px solid var(--line)}
+.shots .ph{aspect-ratio:9/19.5;display:grid;place-items:center;color:var(--muted);background:var(--soft);font-size:14px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
