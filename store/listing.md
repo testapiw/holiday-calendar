@@ -30,7 +30,7 @@ English, Українська, Русский, 中文, हिन्दी, Deuts
 All dates are calculated on your phone, including Easter (Western and Orthodox), US floating holidays, and Chinese lunar holidays. No internet connection needed.
 
 ★ Private by design
-No ads, no accounts, no analytics, no permissions. The app collects no data at all.
+Notes and reminders with repeats; days with notes are circled. No ads, no accounts, no analytics; the calendar needs no permissions (notifications are optional, for reminders). The app collects no data at all.
 
 ★ Simple and clear
 A square, uncluttered design. Swipe between months, tap the title to return to today. Light and dark themes follow your system.
@@ -74,7 +74,7 @@ Source code: https://github.com/testapiw/holiday-calendar
 Усі дати обчислюються на телефоні, зокрема Великдень (західний і православний), «плаваючі» свята США та китайські місячні свята.
 
 ★ Конфіденційність
-Без реклами, облікових записів, аналітики та дозволів. Застосунок не збирає жодних даних.
+Нотатки й нагадування з повторами; дні з нотатками обведені. Без реклами, облікових записів і аналітики; календарю не потрібні дозволи (сповіщення — за бажанням, для нагадувань). Застосунок не збирає жодних даних.
 
 ★ Просто і зрозуміло
 Квадратний лаконічний дизайн. Гортайте місяці свайпом, торкніться заголовка, щоб повернутися до сьогодні. Світла й темна теми — як у системі.
@@ -118,7 +118,7 @@ Source code: https://github.com/testapiw/holiday-calendar
 Все даты вычисляются на телефоне, включая Пасху (западную и православную), «плавающие» праздники США и китайские лунные праздники.
 
 ★ Конфиденциальность
-Без рекламы, аккаунтов, аналитики и разрешений. Приложение не собирает никаких данных.
+Заметки и напоминания с повторами; дни с заметками обведены. Без рекламы, аккаунтов и аналитики; календарю не нужны разрешения (уведомления — по желанию, для напоминаний). Приложение не собирает никаких данных.
 
 ★ Просто и понятно
 Квадратный лаконичный дизайн. Листайте месяцы свайпом, нажмите на заголовок, чтобы вернуться к сегодняшнему дню. Светлая и тёмная темы — как в системе.
@@ -162,7 +162,7 @@ Source code: https://github.com/testapiw/holiday-calendar
 所有日期均在手机上计算，包括复活节（西方与东正教）、美国浮动假日以及春节、端午、中秋等农历节日，无需联网。
 
 ★ 注重隐私
-无广告、无需账号、无统计分析、无需任何权限。应用不收集任何数据。
+支持可重复的笔记和提醒；有笔记的日期会被圈出。无广告、无需账号、无统计分析；日历本身无需任何权限（通知为可选，仅用于提醒）。应用不收集任何数据。
 
 ★ 简洁清晰
 方正简约的设计。左右滑动切换月份，点按标题返回今天。浅色与深色主题跟随系统。
@@ -206,7 +206,7 @@ Source code: https://github.com/testapiw/holiday-calendar
 सभी तिथियाँ आपके फ़ोन पर ही गणना की जाती हैं, जिनमें ईस्टर, अमेरिकी अवकाश और चंद्र त्योहार शामिल हैं। इंटरनेट की ज़रूरत नहीं।
 
 ★ निजता
-कोई विज्ञापन नहीं, कोई खाता नहीं, कोई एनालिटिक्स नहीं, कोई अनुमति नहीं। ऐप कोई डेटा एकत्र नहीं करता।
+दोहराव वाले नोट और रिमाइंडर; नोट वाले दिन घेरे में दिखते हैं। कोई विज्ञापन, खाता या एनालिटिक्स नहीं; कैलेंडर को किसी अनुमति की ज़रूरत नहीं (सूचनाएँ वैकल्पिक, केवल रिमाइंडर के लिए)। ऐप कोई डेटा एकत्र नहीं करता।
 
 ★ सरल और स्पष्ट
 चौकोर, साफ़ डिज़ाइन। महीने बदलने के लिए स्वाइप करें, आज पर लौटने के लिए शीर्षक पर टैप करें।
@@ -248,7 +248,7 @@ Deutsch, English, Українська, Русский, 中文, हिन्द�
 Alle Daten werden auf dem Gerät berechnet, auch Ostern (westlich und orthodox), bewegliche US-Feiertage und chinesische Mondfeste.
 
 ★ Datenschutz
-Keine Werbung, kein Konto, keine Analyse, keine Berechtigungen. Die App erhebt keinerlei Daten.
+Notizen und Erinnerungen mit Wiederholung; Tage mit Notizen sind eingekreist. Keine Werbung, kein Konto, keine Analyse; der Kalender braucht keine Berechtigungen (Benachrichtigungen optional, für Erinnerungen). Die App erhebt keinerlei Daten.
 
 ★ Einfach und klar
 Ein eckiges, aufgeräumtes Design. Wischen Sie zwischen den Monaten, tippen Sie auf den Titel, um zu heute zurückzukehren. Helles und dunkles Design folgen dem System.
@@ -292,7 +292,7 @@ Français, English, Українська, Русский, 中文, हिन्�
 Toutes les dates sont calculées sur le téléphone, y compris Pâques (occidentale et orthodoxe), les jours fériés mobiles américains et les fêtes lunaires chinoises.
 
 ★ Respect de la vie privée
-Pas de publicité, pas de compte, pas d'analyse, aucune autorisation. L'application ne collecte aucune donnée.
+Notes et rappels répétables ; les jours avec notes sont entourés. Pas de publicité, pas de compte, pas d'analyse ; le calendrier ne demande aucune autorisation (notifications facultatives, pour les rappels). L'application ne collecte aucune donnée.
 
 ★ Simple et clair
 Un design carré et épuré. Balayez pour changer de mois, touchez le titre pour revenir à aujourd'hui. Thèmes clair et sombre selon le système.

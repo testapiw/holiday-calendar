@@ -1,6 +1,15 @@
 package com.example.holidaycalendar.ui
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -47,6 +56,8 @@ import com.example.holidaycalendar.data.AppLanguage
 import com.example.holidaycalendar.data.Country
 import com.example.holidaycalendar.data.Holiday
 import com.example.holidaycalendar.data.Holidays
+import com.example.holidaycalendar.data.Note
+import com.example.holidaycalendar.data.Repeat
 import com.example.holidaycalendar.data.Strings
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
@@ -65,11 +76,10 @@ private const val START_PAGE = 1200
 fun CalendarScreen(
     country: Country,
     language: AppLanguage,
-    detectedCountry: Country,
-    countryChoice: Country?,
-    languageChoice: AppLanguage?,
-    onCountryChoice: (Country?) -> Unit,
-    onLanguageChoice: (AppLanguage?) -> Unit,
+    notes: List<Note>,
+    onSaveNote: (Note) -> Unit,
+    onDeleteNote: (Note) -> Unit,
+    settingsDialog: @Composable (onDismiss: () -> Unit) -> Unit,
 ) {
     val locale = language.locale
     val today = remember { LocalDate.now() }
@@ -80,6 +90,7 @@ fun CalendarScreen(
 
     var selected by remember { mutableStateOf(today) }
     var showSettings by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Note?>(null) }
 
     fun goTo(target: YearMonth) {
         val page = START_PAGE + (target.year - baseMonth.year) * 12 + (target.monthValue - baseMonth.monthValue)
@@ -133,16 +144,22 @@ fun CalendarScreen(
             ) { page ->
                 val pageMonth = baseMonth.plusMonths((page - START_PAGE).toLong())
                 val holidays = remember(country, pageMonth) { Holidays.mapAround(country, pageMonth) }
+                val noteDays = remember(notes, pageMonth, country) { noteDaysInGrid(notes, pageMonth, country) }
                 MonthGrid(
                     month = pageMonth,
                     country = country,
                     holidays = holidays,
+                    noteDays = noteDays,
                     today = today,
                     selected = selected,
                     onSelect = { date ->
                         selected = date
                         val ym = YearMonth.from(date)
                         if (ym != pageMonth) goTo(ym)
+                    },
+                    onLongPress = { date ->
+                        selected = date
+                        editing = newNote(date)
                     },
                 )
             }
@@ -152,6 +169,12 @@ fun CalendarScreen(
 
             if (YearMonth.from(selected) == month) {
                 SelectedDayInfo(selected, country, language)
+                DayNotes(
+                    notes = remember(notes, selected) { notes.filter { it.occursOn(selected) }.sortedBy { it.time } },
+                    language = language,
+                    onEdit = { editing = it },
+                    onAdd = { editing = newNote(selected) },
+                )
                 HorizontalDivider()
             }
 
@@ -168,15 +191,21 @@ fun CalendarScreen(
         }
     }
 
-    if (showSettings) {
-        SettingsDialog(
+    if (showSettings) settingsDialog { showSettings = false }
+
+    editing?.let { note ->
+        NoteDialog(
+            initial = note,
             language = language,
-            detectedCountry = detectedCountry,
-            countryChoice = countryChoice,
-            languageChoice = languageChoice,
-            onCountryChoice = onCountryChoice,
-            onLanguageChoice = onLanguageChoice,
-            onDismiss = { showSettings = false },
+            onSave = {
+                onSaveNote(it)
+                editing = null
+            },
+            onDelete = if (note.id == 0) null else ({
+                onDeleteNote(note)
+                editing = null
+            }),
+            onDismiss = { editing = null },
         )
     }
 }
@@ -228,13 +257,13 @@ private fun MonthGrid(
     month: YearMonth,
     country: Country,
     holidays: Map<LocalDate, List<Holiday>>,
+    noteDays: Set<LocalDate>,
     today: LocalDate,
     selected: LocalDate,
     onSelect: (LocalDate) -> Unit,
+    onLongPress: (LocalDate) -> Unit,
 ) {
-    val first = month.atDay(1)
-    val offset = (first.dayOfWeek.value - country.weekStart.value + 7) % 7
-    val start = first.minusDays(offset.toLong())
+    val start = gridStart(month, country)
 
     Column(Modifier.fillMaxSize()) {
         for (week in 0 until 6) {
@@ -250,9 +279,11 @@ private fun MonthGrid(
                         inMonth = YearMonth.from(date) == month,
                         isWeekend = date.dayOfWeek in country.weekend,
                         holidays = holidays[date].orEmpty(),
+                        hasNote = date in noteDays,
                         isToday = date == today,
                         isSelected = date == selected,
                         onClick = { onSelect(date) },
+                        onLongClick = { onLongPress(date) },
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxSize(),
@@ -263,15 +294,18 @@ private fun MonthGrid(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DayCell(
     date: LocalDate,
     inMonth: Boolean,
     isWeekend: Boolean,
     holidays: List<Holiday>,
+    hasNote: Boolean,
     isToday: Boolean,
     isSelected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier,
 ) {
     val colors = LocalDayColors.current
@@ -302,9 +336,33 @@ private fun DayCell(
                     else -> Modifier
                 },
             )
-            .clickable(onClick = onClick),
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         contentAlignment = Alignment.Center,
     ) {
+        if (hasNote) {
+            val ring = if (isHoliday || isObserved) colors.onHoliday else colors.note
+            // today's notes blink so they are noticed when the app is opened
+            val alpha = if (isToday) {
+                val pulse by rememberInfiniteTransition(label = "blink").animateFloat(
+                    initialValue = 1f,
+                    targetValue = 0.15f,
+                    animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse),
+                    label = "alpha",
+                )
+                pulse
+            } else {
+                1f
+            }
+            Box(
+                Modifier
+                    .size(36.dp)
+                    .graphicsLayer { this.alpha = alpha }
+                    .then(
+                        if (isToday) Modifier.background(ring.copy(alpha = 0.25f), CircleShape) else Modifier,
+                    )
+                    .border(2.dp, ring.copy(alpha = if (inMonth) 1f else 0.4f), CircleShape),
+            )
+        }
         Text(
             text = date.dayOfMonth.toString(),
             color = textColor.copy(alpha = if (inMonth) 1f else 0.4f),
@@ -337,7 +395,65 @@ private fun Legend(language: AppLanguage) {
         LegendItem(colors.holiday, null, Strings.get("holiday", language))
         LegendItem(colors.weekendBg, colors.weekendText, Strings.get("weekend", language))
         LegendItem(Color.Transparent, MaterialTheme.colorScheme.onSurface, Strings.get("today", language))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(14.dp).border(1.5.dp, colors.note, CircleShape))
+            Spacer(Modifier.width(6.dp))
+            Text(Strings.get("note", language), style = MaterialTheme.typography.bodySmall)
+        }
     }
+}
+
+private fun gridStart(month: YearMonth, country: Country): LocalDate {
+    val first = month.atDay(1)
+    val offset = (first.dayOfWeek.value - country.weekStart.value + 7) % 7
+    return first.minusDays(offset.toLong())
+}
+
+private fun noteDaysInGrid(notes: List<Note>, month: YearMonth, country: Country): Set<LocalDate> {
+    if (notes.isEmpty()) return emptySet()
+    val start = gridStart(month, country)
+    return (0L until 42L).map { start.plusDays(it) }.filter { d -> notes.any { it.occursOn(d) } }.toSet()
+}
+
+@Composable
+private fun DayNotes(notes: List<Note>, language: AppLanguage, onEdit: (Note) -> Unit, onAdd: () -> Unit) {
+    val colors = LocalDayColors.current
+    notes.forEach { n ->
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clickable { onEdit(n) }
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(10.dp).background(colors.note, CircleShape))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(n.text, style = MaterialTheme.typography.bodyLarge)
+                val meta = listOfNotNull(
+                    n.time?.toString(),
+                    if (n.repeat != Repeat.NONE) {
+                        "↻ ${Strings.get("interval", language)} ${n.interval} ${Strings.get(n.repeat.key, language).lowercase(language.locale)}" +
+                            if (n.count > 0) " × ${n.count}" else ""
+                    } else {
+                        null
+                    },
+                ).joinToString(" · ")
+                if (meta.isNotEmpty()) {
+                    Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+    Text(
+        "+ ${Strings.get("add_note", language)}",
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onAdd)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    )
 }
 
 @Composable

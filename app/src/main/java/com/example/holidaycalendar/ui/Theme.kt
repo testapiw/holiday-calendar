@@ -30,6 +30,7 @@ data class DayColors(
     val weekendBg: Color,
     val weekendText: Color,
     val grid: Color,
+    val note: Color,
 )
 
 private val LightDayColors = DayColors(
@@ -39,6 +40,7 @@ private val LightDayColors = DayColors(
     weekendBg = Color(0xFFFFEBEE),
     weekendText = Color(0xFFC62828),
     grid = Color(0xFFBDBDBD),
+    note = Color(0xFF2E7D32),
 )
 
 private val DarkDayColors = DayColors(
@@ -48,6 +50,7 @@ private val DarkDayColors = DayColors(
     weekendBg = Color(0xFF3A2224),
     weekendText = Color(0xFFEF9A9A),
     grid = Color(0xFF424242),
+    note = Color(0xFF81C784),
 )
 
 val LocalDayColors = staticCompositionLocalOf { LightDayColors }
